@@ -1,0 +1,81 @@
+<!--
+    단독 <br> 한줄 띄움.
+      <img><input><br>
+
+    시작 <p> </p> 끝. 문장단위를 구별
+    style <-- css
+-->
+<!doctype html>
+<html>
+    <head>
+        <!---<link href="full_share.css" rel="stylesheet" />    -->
+        <title>WEB - Home</title>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="full_share.css" />
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="color.js"></script>
+    </head>
+    <body>
+        <!-- 버튼 내용 자동으로 바뀌게 day night -->
+        <input id="night_day" type="button" value="day0" onclick="
+            
+            if(document.getElementById('night_day').value === 'day0'){
+                document.getElementById('night_day').value = 'night0'; 
+                document.querySelector('body').style.backgroundColor='black';
+                document.querySelector('body').style.color='white';
+            }else{
+                document.getElementById('night_day').value = 'day0'; 
+                document.querySelector('body').style.backgroundColor='white';
+                document.querySelector('body').style.color='black';
+            }
+        ">
+
+        <input id="night_day" type="button" value="day" onclick="
+            nightDayHandler(this);
+        ">
+
+        <input type="button" id="btn2" value="night2">
+        <script>
+            const btn = document.getElementById('btn2'); // 버튼 선택 시 사용된 쿼리 선택자 수정
+
+            btn.addEventListener('click', colorChange);
+                    
+            function colorChange(){
+                if(btn.innerText === "night2") { 
+                    btn.innerText = "day2";  
+                    document.querySelector("body").style.backgroundColor="black";
+                    document.querySelector("body").style.color="white";
+                } else { 
+                    btn.innerText = 'night2';
+                    document.querySelector('body').style.backgroundColor='white';
+                    document.querySelector('body').style.color='black';
+                }       
+            }    
+        </script>
+        <!----->
+
+        <h1><a href="index.html"> WEB Home </a></h1>
+        <!-- ol 태그 ordered list -->
+        <div id="grid">
+            <ol>
+                <li><a href="html.html" class="active saw"> HTML</a></li>
+                <li><a href="css.html" style="color:blue">CSS </a></li>
+                <li><a href="javascript.html" style="text-decoration: underline"> javascript </a></li>
+                <li><a href="solidity.html" class="saw" id="active"> solidity </a></li>
+                <li><a href="blockchain.html" style="color:blue"> block chain</a></li>
+                <li><a href="etc.html"> etc</a></li>
+
+            </ol>
+            <div>
+                <p>
+                    <!-- a(anchor) href(hypertext Reference)
+                        또 다른 인터넷 공간에 있는 html 문서를 연결
+                    -->
+                    <a href="https://www.w3.org/" target="_blank" title="W3 Homepage"><strong>Hypertext Markup Language (HTML) </strong> </a> is the standard markup language for creating web pages and web applications.
+                </p>
+                <img src="coding1.jpg" width="30%">
+                <li> <a href="lifeTip.html">Life Tip</a> </li>
+            </div>
+        </div>        
+    </body>
+</html>
